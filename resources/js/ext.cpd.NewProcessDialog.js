@@ -62,7 +62,10 @@ ext.cpd.NewProcessDialog.prototype.getSetupProcess = function ( data ) {
 	data = data || {};
 	const additionalData = this.makeSetupProcessData();
 	data = Object.assign( data, additionalData );
-	return ext.cpd.NewProcessDialog.super.prototype.getSetupProcess.call( this, data );
+	return ext.cpd.NewProcessDialog.super.prototype.getSetupProcess.call( this, data )
+		.next( () => {
+			this.actions.setAbilities( { done: false } );
+		}, this );
 };
 
 ext.cpd.NewProcessDialog.prototype.initialize = function () {
@@ -129,6 +132,11 @@ ext.cpd.NewProcessDialog.prototype.getActionCompletedEventArgs = function () {
 ext.cpd.NewProcessDialog.prototype.onTitleChange = function ( value ) {
 	if ( this.typeTimeout ) {
 		clearTimeout( this.typeTimeout );
+	}
+	this.actions.setAbilities( { done: false } );
+	if ( !value.trim() ) {
+		this.clearError();
+		return;
 	}
 	this.typeTimeout = setTimeout( () => {
 		this.validateTitleNotExist( value );
