@@ -59,7 +59,7 @@ class CpdDiagramPageUtilTest extends TestCase {
 	/**
 	 * @return array
 	 */
-	public function provideTitles(): array {
+	public static function provideTitles(): array {
 		return [
 			[
 				'title' => Title::newFromDBkey( 'Process:Mouse/a' ),

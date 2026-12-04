@@ -62,7 +62,7 @@ class CpdElementConnectionUtilTest extends TestCase {
 		}
 	}
 
-	public function provideConnections() {
+	public static function provideConnections() {
 		return [
 			[
 				'Process:Foo/a',

@@ -61,7 +61,7 @@ class CpdDescriptionPageUtilTest extends TestCase {
 	/**
 	 * @return array
 	 */
-	public function provideTitles(): array {
+	public static function provideTitles(): array {
 		$a = Title::newFromText( 'a' );
 
 		$b = Title::newFromText( 'b', 1530 );
